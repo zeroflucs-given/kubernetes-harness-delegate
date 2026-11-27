@@ -26,6 +26,7 @@ No modules.
 | Name | Type |
 |------|------|
 | [helm_release.delegate](https://registry.terraform.io/providers/hashicorp/helm/2.9.0/docs/resources/release) | resource |
+| [kubernetes_pod_disruption_budget_v1.delegate](https://registry.terraform.io/providers/hashicorp/kubernetes/latest/docs/resources/pod_disruption_budget_v1) | resource |
 | [kubernetes_resources.delegate](https://registry.terraform.io/providers/hashicorp/kubernetes/latest/docs/data-sources/resources) | data source |
 | [utils_deep_merge_yaml.values](https://registry.terraform.io/providers/cloudposse/utils/latest/docs/data-sources/deep_merge_yaml) | data source |
 
@@ -45,6 +46,7 @@ No modules.
 | <a name="input_namespace"></a> [namespace](#input\_namespace) | The namespace to deploy the Harness delegate to. | `string` | `"harness-delegate-ng"` | no |
 | <a name="input_next_gen"></a> [next\_gen](#input\_next\_gen) | Is next gen or first gen delegate. | `bool` | `true` | no |
 | <a name="input_no_proxy"></a> [no\_proxy](#input\_no\_proxy) | Enter a comma-separated list of suffixes that do not need the proxy. For example, .company.com,hostname,etc. Do not use leading wildcards. | `string` | `""` | no |
+| <a name="input_pdb_max_unavailable"></a> [pdb\_max\_unavailable](#input\_pdb\_max\_unavailable) | maxUnavailable of a PodDisruptionBudget for the delegate pods. Null creates no PodDisruptionBudget | `number` | `null` | no |
 | <a name="input_proxy_host"></a> [proxy\_host](#input\_proxy\_host) | The proxy host. | `string` | `""` | no |
 | <a name="input_proxy_password"></a> [proxy\_password](#input\_proxy\_password) | The proxy password to use for the Harness delegate. | `string` | `""` | no |
 | <a name="input_proxy_port"></a> [proxy\_port](#input\_proxy\_port) | The port of the proxy | `string` | `""` | no |

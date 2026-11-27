@@ -86,3 +86,25 @@ data "utils_deep_merge_yaml" "values" {
 output "values" {
   value = data.utils_deep_merge_yaml.values.output
 }
+
+# The chart has no PodDisruptionBudget
+resource "kubernetes_pod_disruption_budget_v1" "delegate" {
+  count = var.pdb_max_unavailable == null ? 0 : 1
+
+  metadata {
+    name      = "${local.deployment_name}-pdb"
+    namespace = var.namespace
+  }
+
+  spec {
+    max_unavailable = var.pdb_max_unavailable
+    selector {
+      match_labels = {
+        "app.kubernetes.io/name"     = local.deployment_name
+        "app.kubernetes.io/instance" = var.delegate_name
+      }
+    }
+  }
+
+  depends_on = [helm_release.delegate]
+}

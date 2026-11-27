@@ -100,3 +100,36 @@ run "upgrader_defaults" {
     error_message = "chart defaults overridden"
   }
 }
+
+run "pdb" {
+  command = plan
+
+  variables {
+    replicas            = 3
+    pdb_max_unavailable = 1
+  }
+
+  assert {
+    condition     = kubernetes_pod_disruption_budget_v1.delegate[0].spec[0].max_unavailable == "1"
+    error_message = "pdb_max_unavailable not used"
+  }
+
+  assert {
+    condition     = kubernetes_pod_disruption_budget_v1.delegate[0].metadata[0].name == "delegate-pdb"
+    error_message = "wrong PodDisruptionBudget name"
+  }
+
+  assert {
+    condition     = kubernetes_pod_disruption_budget_v1.delegate[0].spec[0].selector[0].match_labels["app.kubernetes.io/name"] == "delegate" && kubernetes_pod_disruption_budget_v1.delegate[0].spec[0].selector[0].match_labels["app.kubernetes.io/instance"] == "release"
+    error_message = "PodDisruptionBudget does not select the chart's pod labels"
+  }
+}
+
+run "no_pdb" {
+  command = plan
+
+  assert {
+    condition     = length(kubernetes_pod_disruption_budget_v1.delegate) == 0
+    error_message = "PodDisruptionBudget created without pdb_max_unavailable"
+  }
+}

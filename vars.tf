@@ -163,3 +163,9 @@ variable "upgrader_registry_mirror" {
   type        = string
   default     = ""
 }
+
+variable "pdb_max_unavailable" {
+  description = "maxUnavailable of a PodDisruptionBudget for the delegate pods. Null creates no PodDisruptionBudget"
+  type        = number
+  default     = null
+}
